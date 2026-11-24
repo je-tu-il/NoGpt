@@ -35,8 +35,14 @@ HTML_PAGE = """<!DOCTYPE html>
       }
     };
   </script>
+<style>
+  .text-analysis h1 { font-size: clamp(1.5rem, 4vw, 2.2rem); letter-spacing: -.045em; }
+  .text-analysis #textInput { min-height: 12rem; resize: vertical; font-size: 1rem; line-height: 1.6; }
+  .text-analysis :where(button, textarea, a):focus-visible { outline: 2px solid #fdbbd0; outline-offset: 3px; }
+  .text-analysis button { min-height: 44px; }
+</style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans">
+<body class="text-analysis bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans">
   <header class="border-b border-slate-800 bg-slate-900/60 backdrop-blur sticky top-0 z-50">
     <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
       <div class="flex items-center gap-3">
@@ -82,7 +88,7 @@ HTML_PAGE = """<!DOCTYPE html>
           
           <div>
             <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Verdict Global</div>
-            <div id="verdictBadge" class="text-lg font-extrabold text-slate-400">En attente d'un texte...</div>
+            <div id="verdictBadge" role="status" class="text-lg font-extrabold text-slate-400">En attente d'un texte...</div>
           </div>
 
           <!-- Gauges -->
