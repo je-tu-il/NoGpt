@@ -33,3 +33,5 @@ models_gguf/
 *.log
 .env
 Thumbs.db
+mobile/android/
+mobile/ios/

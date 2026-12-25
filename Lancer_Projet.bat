@@ -1,7 +1,6 @@
 @echo off
 chcp 65001 >nul
-title NoGpt - Analyseur Stylometrique IA
+title NoGpt
 cd /d "%~dp0"
-echo [*] Lancement de l'interface NoGpt...
-python web_app.py
+python web_app.py %*
 pause

@@ -1,30 +1,37 @@
-# 🛡️ NoGpt — Analyseur Heuristique de Style & Détecteur d'Empreinte IA
+# NoGpt
 
-> **Vérifiez l'authenticité stylistique de vos écrits et évitez les faux positifs des détecteurs d'IA institutionnels.**
+Repère les tics d'écriture d'IA dans un texte et les nettoie. Tout reste sur l'appareil : aucun envoi, aucune connexion.
 
----
+## Lancer
 
-## 🎯 Pourquoi NoGpt ?
+- **PC** : `Lancer_Projet.bat`
+- **Téléphone, même Wi-Fi** : `Lancer_Sur_Telephone.bat`, puis ouvrir l'adresse affichée
+- **App Android / iPhone** : fichiers produits par GitHub Actions (onglet *Actions*). L'IPA n'est pas signée : il faut la signer avec AltStore ou Sideloadly.
 
-Les détecteurs d'IA conventionnels (Turnitin, GPTZero, CopyLeaks) s'appuient sur des classifieurs statistiques souvent opaques qui pénalisent à tort des rédactions humaines formelles.
+## Texte
 
-**NoGpt** adopte une approche heuristique transparente et auditable :
-1. **Indice de Burstiness** : Calcule le coefficient de variation de longueur de phrase. Les humains alternent naturellement phrases courtes incisives et phrases longues, tandis que les LLMs ont une variance faible et uniforme.
-2. **Diversité Lexicale (Type-Token Ratio)** : Mesure l'étendue du vocabulaire utilisé.
-3. **Pondération des Clichés LLM** : Détecte les tics de langage caractéristiques des modèles de langage (*"En conclusion"*, *"Il est important de souligner"*, *"D'une part... d'autre part"*).
+Les passages en jaune sont corrigés par **Nettoyer** : formules creuses, connecteurs scolaires, mots gonflés, restes de Markdown. Ceux en rouge demandent une reformulation à la main.
 
----
+## Image
 
-## 🚀 Démarrage Rapide
+- Lit les marques d'origine dans le fichier : IPTC, C2PA, Stable Diffusion, ComfyUI.
+- Corrige la dominante de couleur, comme la teinte jaune fréquente sur les images générées.
+- La mention « IA » d'une image est conservée à l'export. Les filigranes invisibles (SynthID) ne sont ni détectés ni retirés.
 
-Double-cliquez sur `Lancer_Projet.bat` ou lancez l'analyse en ligne de commande :
+## Est-ce que ça marche face aux détecteurs ?
 
-```bash
-python nogpt_analyzer.py
-```
+**Non prouvé.** NoGpt n'a pas été mesuré contre GPTZero, Turnitin ou Compilatio.
 
-Pour exécuter la suite de tests unitaires :
+Sur le mini-jeu de `tests/samples.json` (9 textes) :
 
-```bash
-run_tests.bat
-```
+| Textes | Résultat |
+|---|---|
+| 3 textes d'IA pleins de clichés | 3 repérés |
+| 3 textes d'IA écrits sobrement | **0 repéré** |
+| 3 extraits d'auteurs humains | 0 accusé à tort, dont 2 trop courts pour être notés |
+
+NoGpt voit donc un style, pas une origine. Les vrais détecteurs utilisent des modèles de langage et regardent autre chose : enlever les clichés rend un texte meilleur, sans garantir leur réponse. Eux aussi se trompent.
+
+## Tests
+
+`run_tests.bat` (Node.js 20 ou plus)

@@ -1,6 +1,6 @@
-# Architecture Professionnelle — NoGpt
+# Architecture
 
-## 1. Algorithme Heuristique
-- **Indice de Burstiness** : Coefficient de variation de la longueur des phrases ($CV = \sigma / \mu$).
-- **Type-Token Ratio (TTR)** : Densité lexicale unique rapportée au volume de mots.
-- **Filtre de Connecteurs LLM** : Pondération négative sur les expressions sur-générées par les transformeurs.
+- `www/` : toute l'application (HTML, CSS, JavaScript sans dépendance). Même code sur PC, Android et iPhone.
+  - `engine.js` : repérage et nettoyage du texte ; `image.js` : métadonnées et teinte ; `sw.js` : cache hors-ligne.
+- `web_app.py` : petit serveur de fichiers local, sans traitement.
+- `mobile/` : enveloppe Capacitor. Les dossiers `android/` et `ios/` sont générés, jamais modifiés à la main.
